@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-062529-7FC5-OnsetAtHalfTheLeastFactorialIndexRoundedUpExactEventualZeroOnse",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For $N\\ge1$ coprime to 6 let $\\mu(N)=\\min\\{m\\ge0: N\\mid m!\\}$. Then $N\\mid a(n)$ for all $n\\ge\\lceil\\mu(N)/2\\rceil$. For $N=385$ the least $m$ such that $385\\mid a(n)$ for all $n\\ge m$ is exactly $6$ (so $385\\mid a(n)$ for $n\\ge6$ but $385\\nmid a(5)$).",
+          "title": "Onset at half the least factorial index, rounded up; exact eventual-zero onset 6 modulo 385",
+          "value": "Bala's example in A281428 concerns divisibility modulo 385; the factorial bound explains the onset, and the question is whether it is optimal.\n\nThe first part is the factorial bound, since the modulus divides the factorial of twice the index as soon as twice the index reaches the least integer whose factorial the modulus divides. For 385, that least integer is 11, which gives onset 6, and sharpness follows from the direct computation that the term of index 5 equals 15335425 and leaves remainder 105 on division by 385."
+        },
+        "zh": {
+          "statement": "对与 6 互素的 $N\\ge1$,令 $\\mu(N)=\\min\\{m\\ge0: N\\mid m!\\}$。则对所有 $n\\ge\\lceil\\mu(N)/2\\rceil$ 有 $N\\mid a(n)$。对 $N=385$,使得对所有 $n\\ge m$ 都有 $385\\mid a(n)$ 的最小 $m$ 恰为 $6$(即 $n\\ge6$ 时 $385\\mid a(n)$,但 $385\\nmid a(5)$)。",
+          "title": "起点为最小阶乘指标的一半(向上取整);模 385 的精确最终为零起点 6",
+          "value": "A281428 中 Bala 的例子涉及模 385 的整除性;阶乘下界解释了起点,问题在于该起点是否最优。\n\n第一部分是阶乘下界:一旦指标的两倍达到其阶乘能被模数整除的最小整数,模数就整除指标两倍的阶乘。对 385,该最小整数为 11,给出起点 6,最优性来自直接计算:指标为 5 的项等于 15335425,模 385 余 105。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 137–142",
+        "path": "README.md",
+        "prior_credit": "Proved by Haobo Ma and Wenlin Zhang; this is Bala's EXAMPLE in A281428. The same onset also follows from Su (2026), Theorem 4.1(1), together with the value of the term of index 5.",
+        "revision": "0c4655ce7a53450d030a0eb43c036ada36b51fda",
+        "sha256": "4458ad026c2f8b77cb7a4481472c6d0ce988a85f0697bc4090e14f9acaf46000"
+      },
+      "state": "preparing",
+      "target_digest": "047e28fb9010ed0444f52870815d1bad9ca361f057ef3a68bcca6959b8a99e52"
+    }
+  }
 }
