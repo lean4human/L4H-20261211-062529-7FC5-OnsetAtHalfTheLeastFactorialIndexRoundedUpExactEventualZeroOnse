@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $N\\ge1$ coprime to 6 let $\\mu(N)=\\min\\{m\\ge0: N\\mid m!\\}$. Then $N\\mid a(n)$ for all $n\\ge\\lceil\\mu(N)/2\\rceil$. For $N=385$ the least $m$ such that $385\\mid a(n)$ for all $n\\ge m$ is exactly $6$ (so $385\\mid a(n)$ for $n\\ge6$ but $385\\nmid a(5)$).",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen PowerSeries\n\n-- Formal cosh series: cosh y = Σ_{m≥0} y^{2m}/(2m)!  (eq:source).\nnoncomputable def coshSeries : PowerSeries ℚ :=\n  PowerSeries.mk fun n => if Even n then 1 / (n.factorial : ℚ) else 0\n\n-- Formal integral ∫_0^x f(t) dt.\nnoncomputable def integ (f : PowerSeries ℚ) : PowerSeries ℚ :=\n  PowerSeries.mk fun n => if n = 0 then 0 else PowerSeries.coeff (n - 1) f / (n : ℚ)\n\n-- eq:source: C(x) = cosh(∫_0^x C(t)^4 dt).\ndef IsSol (C : PowerSeries ℚ) : Prop :=\n  C = PowerSeries.subst (integ (C ^ 4)) coshSeries\n\n-- a(n) = (2n)! [x^{2n}] C(x).\nnoncomputable def aSeq (C : PowerSeries ℚ) (n : ℕ) : ℚ :=\n  ((2 * n).factorial : ℚ) * PowerSeries.coeff (2 * n) C\n\n-- \"N divides the rational number q\" in the integer sense: q = N z with z ∈ ℤ.\ndef DvdQ (N : ℤ) (q : ℚ) : Prop := ∃ z : ℤ, q = (N : ℚ) * z\n\n-- cor:threshold: μ(N) = min{m ≥ 0 : N ∣ m!}.\nnoncomputable def mu (N : ℕ) : ℕ := sInf {m : ℕ | N ∣ m.factorial}\n\n-- Corollary (cor:threshold).  ⌈μ(N)/2⌉ is written (μ(N)+1)/2 in ℕ.\ndef wishpool_target_prop : Prop :=\n  (∃ C : PowerSeries ℚ, IsSol C) ∧\n  ∀ C : PowerSeries ℚ, IsSol C →\n    (∀ N : ℕ, 1 ≤ N → Nat.Coprime N 6 →\n      ∀ n : ℕ, (mu N + 1) / 2 ≤ n → DvdQ (N : ℤ) (aSeq C n)) ∧\n    IsLeast {m : ℕ | ∀ n : ℕ, m ≤ n → DvdQ 385 (aSeq C n)} 6\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-0c4655ce7a53450d030a0eb43c036ada36b51fda",
+  "reading": {
+    "en": {
+      "contribution": "The first part is the factorial bound, since the modulus divides the factorial of twice the index as soon as twice the index reaches the least integer whose factorial the modulus divides. For 385, that least integer is 11, which gives onset 6, and sharpness follows from the direct computation that the term of index 5 equals 15335425 and leaves remainder 105 on division by 385.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang; this is Bala's EXAMPLE in A281428. The same onset also follows from Su (2026), Theorem 4.1(1), together with the value of the term of index 5.",
+      "motivation": "Bala's example in A281428 concerns divisibility modulo 385; the factorial bound explains the onset, and the question is whether it is optimal.",
+      "statement": "For $N\\ge1$ coprime to 6 let $\\mu(N)=\\min\\{m\\ge0: N\\mid m!\\}$. Then $N\\mid a(n)$ for all $n\\ge\\lceil\\mu(N)/2\\rceil$. For $N=385$ the least $m$ such that $385\\mid a(n)$ for all $n\\ge m$ is exactly $6$ (so $385\\mid a(n)$ for $n\\ge6$ but $385\\nmid a(5)$).",
+      "title": "Onset at half the least factorial index, rounded up; exact eventual-zero onset 6 modulo 385"
+    },
+    "zh": {
+      "contribution": "第一部分是阶乘下界:一旦指标的两倍达到其阶乘能被模数整除的最小整数,模数就整除指标两倍的阶乘。对 385,该最小整数为 11,给出起点 6,最优性来自直接计算:指标为 5 的项等于 15335425,模 385 余 105。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 证明;这是 A281428 中 Bala 的 EXAMPLE。同一起点也可由 Su(2026)定理4.1(1)及指标为 5 的项的值得到。",
+      "motivation": "A281428 中 Bala 的例子涉及模 385 的整除性;阶乘下界解释了起点,问题在于该起点是否最优。",
+      "statement": "对与 6 互素的 $N\\ge1$,令 $\\mu(N)=\\min\\{m\\ge0: N\\mid m!\\}$。则对所有 $n\\ge\\lceil\\mu(N)/2\\rceil$ 有 $N\\mid a(n)$。对 $N=385$,使得对所有 $n\\ge m$ 都有 $385\\mid a(n)$ 的最小 $m$ 恰为 $6$(即 $n\\ge6$ 时 $385\\mid a(n)$,但 $385\\nmid a(5)$)。",
+      "title": "起点为最小阶乘指标的一半(向上取整);模 385 的精确最终为零起点 6"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-062529-7FC5-OnsetAtHalfTheLeastFactorialIndexRoundedUpExactEventualZeroOnse",
+  "review_scope": {
+    "boundary_cases": "N=1: mu=0, all n. n = ceil(mu/2) included. For 385, mu(385)=11, onset 6 included, 5 excluded (a(5)=15335425 = 105 mod 385).",
+    "correspondence": {
+      "conclusion": "N | a(n) for n >= ceil(mu(N)/2); the set {m : forall n >= m, 385 | a(n)} has least element 6 (so 385 | a(n) for all n >= 6 and 385 does not divide a(5)).",
+      "correspondence": "mu N = sInf {m | N ∣ m!} equals the source's `\\min\\{m\\geq0:N\\mid m!\\}` because the set is nonempty for N ≥ 1 (m = N works), and ⌈μ/2⌉ is correctly written (mu N + 1)/2. The first conjunct quantifies over N ≥ 1 coprime to 6 and n ≥ ⌈μ(N)/2⌉ with integer divisibility of a(n), and the second conjunct says `IsLeast {m | ∀ n ≥ m, 385 ∣ a n} 6`, which is exactly 'the least eventual-zero onset is 6'. DvdQ also requires integrality, which the source proves (thm:main), so it adds no extra strength beyond the paper's results.",
+      "definitions": "a(n)=(2n)![x^{2n}]C with C as in eq:source. $\\mu(N)=\\min\\{m\\ge0: N\\mid m!\\}$. The least eventual-zero onset modulo N is the least m such that N | a(n) for all n >= m.",
+      "hypotheses": "C solves eq:source; N >= 1, gcd(N,6)=1.",
+      "reviewer": "site-review-_YTpDIZtVwmsnuMTX3iK25KCZHIwOb50FwfSAzspaT4",
+      "scope": "Original curated target direct-b8511b5fc8bf3f9206dfa97f / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "For $N\\ge1$ coprime to 6 let $\\mu(N)=\\min\\{m\\ge0: N\\mid m!\\}$. Then $N\\mid a(n)$ for all $n\\ge\\lceil\\mu(N)/2\\rceil$. For $N=385$ the least $m$ such that $385\\mid a(n)$ for all $n\\ge m$ is exactly $6$ (so $385\\mid a(n)$ for $n\\ge6$ but $385\\nmid a(5)$)."
+    },
+    "dependencies": "Theorem thm:main (c1); computation of a(5).",
+    "domains": "N positive integer coprime to 6; n, m natural numbers.",
+    "nonvacuity": "Source: mu(385)=11 and a(5)=15335425 is congruent to 105 mod 385.",
+    "preparer": "site-publication-0c4655ce7a53450d030a0eb43c036ada36b51fda",
+    "reviewer": "site-review-_YTpDIZtVwmsnuMTX3iK25KCZHIwOb50FwfSAzspaT4",
+    "source_sha256": "4458ad026c2f8b77cb7a4481472c6d0ce988a85f0697bc4090e14f9acaf46000",
+    "target_digest": "047e28fb9010ed0444f52870815d1bad9ca361f057ef3a68bcca6959b8a99e52"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 137–142",
+    "path": "README.md",
+    "prior_credit": "Proved by Haobo Ma and Wenlin Zhang; this is Bala's EXAMPLE in A281428. The same onset also follows from Su (2026), Theorem 4.1(1), together with the value of the term of index 5.",
+    "revision": "0c4655ce7a53450d030a0eb43c036ada36b51fda",
+    "sha256": "4458ad026c2f8b77cb7a4481472c6d0ce988a85f0697bc4090e14f9acaf46000"
+  },
+  "source_digest": "4458ad026c2f8b77cb7a4481472c6d0ce988a85f0697bc4090e14f9acaf46000",
+  "sources": {
+    "README.md": {
+      "sha256": "4458ad026c2f8b77cb7a4481472c6d0ce988a85f0697bc4090e14f9acaf46000"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\n-- Formal cosh series: cosh y = Σ_{m≥0} y^{2m}/(2m)!  (eq:source).\nnoncomputable def coshSeries : PowerSeries ℚ :=\n  PowerSeries.mk fun n => if Even n then 1 / (n.factorial : ℚ) else 0\n\n-- Formal integral ∫_0^x f(t) dt.\nnoncomputable def integ (f : PowerSeries ℚ) : PowerSeries ℚ :=\n  PowerSeries.mk fun n => if n = 0 then 0 else PowerSeries.coeff (n - 1) f / (n : ℚ)\n\n-- eq:source: C(x) = cosh(∫_0^x C(t)^4 dt).\ndef IsSol (C : PowerSeries ℚ) : Prop :=\n  C = PowerSeries.subst (integ (C ^ 4)) coshSeries\n\n-- a(n) = (2n)! [x^{2n}] C(x).\nnoncomputable def aSeq (C : PowerSeries ℚ) (n : ℕ) : ℚ :=\n  ((2 * n).factorial : ℚ) * PowerSeries.coeff (2 * n) C\n\n-- \"N divides the rational number q\" in the integer sense: q = N z with z ∈ ℤ.\ndef DvdQ (N : ℤ) (q : ℚ) : Prop := ∃ z : ℤ, q = (N : ℚ) * z\n\n-- cor:threshold: μ(N) = min{m ≥ 0 : N ∣ m!}.\nnoncomputable def mu (N : ℕ) : ℕ := sInf {m : ℕ | N ∣ m.factorial}\n\n-- Corollary (cor:threshold).  ⌈μ(N)/2⌉ is written (μ(N)+1)/2 in ℕ.\ndef wishpool_target_prop : Prop :=\n  (∃ C : PowerSeries ℚ, IsSol C) ∧\n  ∀ C : PowerSeries ℚ, IsSol C →\n    (∀ N : ℕ, 1 ≤ N → Nat.Coprime N 6 →\n      ∀ n : ℕ, (mu N + 1) / 2 ≤ n → DvdQ (N : ℤ) (aSeq C n)) ∧\n    IsLeast {m : ℕ | ∀ n : ℕ, m ≤ n → DvdQ 385 (aSeq C n)} 6\n",
+    "state": "preparing",
+    "target_digest": "047e28fb9010ed0444f52870815d1bad9ca361f057ef3a68bcca6959b8a99e52"
+  },
+  "target_id": "proposition"
+}
